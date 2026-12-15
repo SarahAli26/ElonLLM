@@ -1,39 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Talk Like Elon — web UI
 
-## Getting Started
+Next.js 16 chat frontend for the ElonLLM backend. Full project docs, API reference and deployment steps are in the [root README](../README.md).
 
-First, run the development server:
+## Run
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The backend URL is defined in [`config.ts`](config.ts). It currently points at the demo Codespaces backend; change it to `http://127.0.0.1:8000` for a local API.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy (Vercel)
 
-## Learn More
+- Root Directory: `ui`
+- Framework: Next.js
+- Node.js: 22.x
+- No environment variables required (the API URL is in `config.ts`)
 
-To learn more about Next.js, take a look at the following resources:
+Live: https://elon-llm-bo63.vercel.app
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-
-this is the link for the website which I deployed on vecel :point_right: https://elon-llm-bo63.vercel.app
+- Each request sends only the newest question (single-turn by design).
+- The backend must be running with port 8000 **Public**; otherwise the UI reports that it cannot reach the API.
+- Defaults: 64 tokens, temperature 0.7. On a 2-core CPU that is roughly 30 seconds per answer.
