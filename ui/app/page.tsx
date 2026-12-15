@@ -16,7 +16,6 @@ export default function Home() {
   const [question, setQuestion] = useState("");
   const [maxNewTokens, setMaxNewTokens] = useState(64); // Rule: 1 to 512 (64 keeps CPU answers under ~30s)
   const [temperature, setTemperature] = useState(0.7);    // Rule: 0 to 1.5, default 0.7
-  const [seed, setSeed] = useState<string>("");           // Optional integer
 
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -57,10 +56,6 @@ export default function Home() {
       max_new_tokens: Number(maxNewTokens),
       temperature: Number(temperature),
     };
-
-    if (seed.trim() !== "") {
-      payload.seed = Number(seed);
-    }
 
     try {
       const response = await fetch(`${API_BASE_URL}/chat`, {
@@ -121,7 +116,7 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Controls: max_new_tokens, temperature, seed, and Clear button */}
+          {/* Controls: max_new_tokens, temperature, and Clear button */}
           <div className="flex flex-wrap items-center gap-4 text-xs">
             {/* Max New Tokens (1 - 512) */}
             <div className="flex flex-col w-28">
@@ -155,21 +150,6 @@ export default function Home() {
                 value={temperature}
                 onChange={(e) => setTemperature(Number(e.target.value))}
                 className="accent-blue-500 cursor-pointer"
-              />
-            </div>
-
-            {/* Optional Seed */}
-            <div className="flex flex-col w-20">
-              <label htmlFor="seed" className="text-zinc-400">
-                Seed (opt)
-              </label>
-              <input
-                id="seed"
-                type="number"
-                placeholder="42"
-                value={seed}
-                onChange={(e) => setSeed(e.target.value)}
-                className="rounded bg-zinc-950 border border-zinc-700 px-2 py-0.5 text-zinc-200 font-mono focus:border-blue-500 focus:outline-none"
               />
             </div>
 

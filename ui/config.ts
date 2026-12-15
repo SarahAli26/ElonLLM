@@ -4,4 +4,4 @@
 // the codespace, so it changes if the codespace is recreated. When that happens, update
 // this value (or switch to NEXT_PUBLIC_API_BASE_URL and set it in Vercel, then redeploy).
 export const API_BASE_URL =
-  "https://bug-free-fishstick-x5r7g5p5j9w5h9g77-8000.app.github.dev";
+  "https://special-garbanzo-x5r7gpx4j9gvcwg5-8000.app.github.dev/";
