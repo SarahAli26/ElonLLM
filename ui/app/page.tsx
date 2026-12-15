@@ -1,5 +1,11 @@
 "use client";
 
+// HOW TO RUN:
+// 1) Start the API in Codespaces: uvicorn app.main:app --host 0.0.0.0 --port 8000
+//    and make port 8000 Public (Ports tab, right-click, Port Visibility, Public).
+// 2) Set API_BASE_URL in ui/config.ts to your public port 8000 URL.
+// 3) cd ui && npm install && npm run dev
+
 import { useState, useRef, useEffect } from "react";
 import { API_BASE_URL } from "../config";
 import { ChatMessage, ChatRequest, ChatResponse } from "../types/chat";
@@ -8,7 +14,7 @@ export default function Home() {
   // 1. STATE VARIABLES (React updates the screen whenever these change)
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [question, setQuestion] = useState("");
-  const [maxNewTokens, setMaxNewTokens] = useState(256); // Rule: 1 to 512, default 256
+  const [maxNewTokens, setMaxNewTokens] = useState(128); // Rule: 1 to 512 (128 keeps CPU answers fast)
   const [temperature, setTemperature] = useState(0.7);    // Rule: 0 to 1.5, default 0.7
   const [seed, setSeed] = useState<string>("");           // Optional integer
 
@@ -26,6 +32,7 @@ export default function Home() {
   // 2. FUNCTION THAT SENDS ONLY THE LATEST QUESTION TO FASTAPI
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault(); // Stops the browser from reloading the page
+    if (isLoading) return; // Block double sends while a request is running
 
     const trimmedQuestion = question.trim();
     if (!trimmedQuestion) {
@@ -67,10 +74,13 @@ export default function Home() {
       // Handle HTTP errors (like 422 Validation Error or 500 Server Error)
       if (!response.ok) {
         const errorData = await response.json().catch(() => null);
-        throw new Error(
-          errorData?.detail?.[0]?.msg ||
-            `Server returned HTTP ${response.status}`
+        const detail = Array.isArray(errorData?.detail)
+          ? errorData.detail[0]?.msg
+          : errorData?.detail;
+        setError(
+          `The API returned an error (HTTP ${response.status}): ${detail ?? "unknown error"}`
         );
+        return;
       }
 
       // Parse the JSON response: { "answer": "...", "latency_ms": 4200 }
@@ -84,14 +94,10 @@ export default function Home() {
         latencyMs: data.latency_ms,
       };
       setMessages((prev) => [...prev, elonMessage]);
-    } catch (err: unknown) {
-      if (err instanceof Error) {
-        setError(
-          `Could not reach the API (${err.message}). Make sure Codespaces port 8000 is running and set to Public.`
-        );
-      } else {
-        setError("An unexpected error occurred while contacting the server.");
-      }
+    } catch {
+      setError(
+        `Cannot reach the API at ${API_BASE_URL}. Make sure the service is running and Codespaces port 8000 is Public.`
+      );
     } finally {
       setIsLoading(false);
     }
@@ -111,7 +117,7 @@ export default function Home() {
               </span>
             </h1>
             <p className="text-xs text-zinc-400">
-              Full chat shown here • Only your latest question is sent to the model
+              AI-generated imitation, not the real Elon Musk. It can invent things he never said.
             </p>
           </div>
 
