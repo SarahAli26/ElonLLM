@@ -14,7 +14,7 @@ export default function Home() {
   // 1. STATE VARIABLES (React updates the screen whenever these change)
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [question, setQuestion] = useState("");
-  const [maxNewTokens, setMaxNewTokens] = useState(128); // Rule: 1 to 512 (128 keeps CPU answers fast)
+  const [maxNewTokens, setMaxNewTokens] = useState(64); // Rule: 1 to 512 (64 keeps CPU answers under ~30s)
   const [temperature, setTemperature] = useState(0.7);    // Rule: 0 to 1.5, default 0.7
   const [seed, setSeed] = useState<string>("");           // Optional integer
 
