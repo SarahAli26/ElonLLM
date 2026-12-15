@@ -8,7 +8,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { API_BASE_URL } from "../config";
-import { ChatMessage, ChatRequest, ChatResponse } from "../types/chat";
+import { ChatMessage, ChatRequest, ChatResponse } from "../lib/types/chat";
 
 export default function Home() {
   // 1. STATE VARIABLES (React updates the screen whenever these change)

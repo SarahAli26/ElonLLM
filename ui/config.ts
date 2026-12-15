@@ -1,3 +1,7 @@
 // Central configuration for the Talk Like Elon API.
-// Replace this URL with your public GitHub Codespaces port 8000 URL (no trailing slash).
-export const API_BASE_URL = "https://musical-funicular-v6r7rrxr7jpr2wq94-8000.app.github.dev";
+//
+// This is the public Codespaces backend used for the demo. The hostname belongs to
+// the codespace, so it changes if the codespace is recreated. When that happens, update
+// this value (or switch to NEXT_PUBLIC_API_BASE_URL and set it in Vercel, then redeploy).
+export const API_BASE_URL =
+  "https://bug-free-fishstick-x5r7g5p5j9w5h9g77-8000.app.github.dev";
